@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietSeat — find a quiet study seat, without the wandering</title>
+<meta name="description" content="Crowd-reported study-space occupancy for students: see which rooms still have free, quiet seats before you walk there.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">◐</span> QuietSeat</div>
+    <h1>Find a quiet seat.<br>Skip the wandering.</h1>
+    <p class="sub">Students report how full and how loud each study space is right now.
+    QuietSeat ranks rooms by free seats, quietness, walking time and report freshness —
+    so you walk to a seat that actually exists.</p>
+    <div class="stats" id="stats" role="status"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Filters">
+    <input id="query" type="search" placeholder="Search a room, building or tag…" aria-label="Search">
+    <label><input type="checkbox" id="f-open"> Open now</label>
+    <label><input type="checkbox" id="f-seats" checked> Has free seats</label>
+    <label><input type="checkbox" id="f-quiet"> Quiet only</label>
+    <label><input type="checkbox" id="f-outlets"> Power outlets</label>
+    <label><input type="checkbox" id="f-group"> Group friendly</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="best">Best match</option>
+      <option value="emptiest">Emptiest first</option>
+      <option value="quietest">Quietest first</option>
+      <option value="nearest">Nearest first</option>
+    </select>
+  </section>
+
+  <section id="best" class="best" aria-live="polite"></section>
+  <section id="cards" class="grid" aria-label="Study spaces"></section>
+  <p id="empty" class="empty" hidden>No space matches those filters. Try widening them — or report a room below so the next student knows.</p>
+
+  <section class="panel" id="report-panel">
+    <h2>Report a room <span class="hint">takes ten seconds, saves someone a trip</span></h2>
+    <form id="report-form">
+      <label>Space
+        <select id="r-space" required></select>
+      </label>
+      <label>People there now: <output id="r-occ-out"></output>
+        <input type="range" id="r-occ" min="0" max="100" value="20">
+      </label>
+      <label>Noise level
+        <select id="r-noise">
+          <option value="1">1 · silent</option>
+          <option value="2">2 · whispering</option>
+          <option value="3" selected>3 · normal chatter</option>
+          <option value="4">4 · loud</option>
+          <option value="5">5 · event-level</option>
+        </select>
+      </label>
+      <button type="submit">Submit report</button>
+      <span id="r-done" class="done" role="status"></span>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Add a study space</h2>
+    <form id="add-form">
+      <label>Name <input id="a-name" required maxlength="60" placeholder="e.g. North Wing Reading Room"></label>
+      <label>Building <input id="a-building" required maxlength="40" placeholder="e.g. Main Library"></label>
+      <label>Seats <input id="a-cap" type="number" min="1" max="1000" value="40" required></label>
+      <label>Walk (min) <input id="a-walk" type="number" min="0" max="60" value="5" required></label>
+      <label class="check"><input type="checkbox" id="a-outlets"> Power outlets</label>
+      <label class="check"><input type="checkbox" id="a-group"> Group friendly</label>
+      <button type="submit">Add space</button>
+    </form>
+    <button id="reset" class="ghost" type="button">Reset demo data</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>QuietSeat · Built for Cosmo Hacks 2026 (Tech for Student &amp; Community Life) ·
+  College/University division · MIT licensed · Demo data is stored only in your browser.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

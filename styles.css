@@ -1,0 +1,64 @@
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --ink:#17211b; --muted:#5c6b61;
+  --accent:#1d7a4f; --accent-ink:#ffffff; --line:#dde5dd;
+  --warn:#b45309; --bad:#b3261e; --chip:#e8f2ea; --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101613;--card:#1a211c;--ink:#e8efe9;--muted:#9fb0a3;
+    --accent:#3fae74;--line:#2a352c;--chip:#223328;--warn:#e0a458;--bad:#f08a80;}
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(150deg,#123524,#1d7a4f 70%);color:#eef7f0;padding:44px 0 36px}
+.brand{font-weight:700;letter-spacing:.04em;font-size:18px}
+.logo{display:inline-block;background:#eef7f0;color:#14532d;border-radius:8px;
+  width:28px;height:28px;line-height:28px;text-align:center;margin-right:6px}
+.hero h1{font-size:clamp(32px,5.5vw,52px);line-height:1.08;margin:22px 0 12px;letter-spacing:-.02em}
+.sub{max-width:640px;color:#cfe6d6;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:12px;padding:10px 16px}
+.stat b{font-size:22px;display:block;line-height:1.1}
+.stat span{font-size:13px;color:#cfe6d6}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:26px 0 18px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.toolbar input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px}
+.toolbar label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+select,input[type=number],input:not([type]){padding:9px 10px;border:1px solid var(--line);
+  border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px}
+.best{border:2px solid var(--accent);background:var(--card);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:18px}
+.best .tag{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.best h2{margin:4px 0 6px;font-size:26px}
+.best p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 2px;font-size:19px}
+.card .where{color:var(--muted);font-size:14px;margin:0 0 12px}
+.meter{height:10px;border-radius:6px;background:var(--chip);overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
+.meter i.mid{background:var(--warn)} .meter i.full{background:var(--bad)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.score{font-weight:800;color:var(--accent);font-size:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--chip);color:var(--ink);font-size:12px;padding:3px 9px;border-radius:99px}
+.fresh{font-size:12px;color:var(--muted);margin-top:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin:22px 0}
+.panel h2{margin:0 0 14px;font-size:21px}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+form{display:flex;gap:16px;flex-wrap:wrap;align-items:end}
+form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+form label.check{flex-direction:row;align-items:center;padding-bottom:10px}
+button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;
+  padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);
+  margin-top:16px;padding:8px 14px;font-weight:400}
+.done{color:var(--accent);font-weight:600;padding-bottom:10px}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+footer{color:var(--muted);font-size:13px;padding:10px 20px 36px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
