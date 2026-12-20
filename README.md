@@ -29,6 +29,11 @@ QuietSeat is a crowd-reported study-space board for a campus or neighborhood:
   report ages.
 - **Filters that match real decisions** — open now, has free seats, quiet
   only, power outlets, group friendly, plus search and four sort orders.
+- **Best time to go** — each space carries a typical-day occupancy curve
+  (peak hour + peak fullness); the card shows the quietest upcoming hour
+  today ("usually emptiest around 19:00, ~25% full") so you can time the
+  trip instead of only reacting to right now. Built during the Cosmo
+  Hacks 2026 build window.
 - **Community growth** — add your own study space (a dorm lounge, a community
   hall annex, a garden pavilion) in one form.
 - **Private by default** — no account, no tracking; demo data lives only in
@@ -70,7 +75,8 @@ weights and the report-blending approach are documented above and in
 ## Roadmap
 
 - Shared backend so reports sync across devices in real time
-- Per-space hourly occupancy patterns ("usually frees up after 20:00")
+- Per-space hourly patterns learned from real report history (today's
+  curve is a typical-day model, not yet learned)
 - Exam-week mode with queue estimates
 - Accessibility details per space (step-free access, lighting, desk height)
 

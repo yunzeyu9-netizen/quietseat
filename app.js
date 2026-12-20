@@ -6,14 +6,14 @@ var NOW = Date.now();
 function seed() {
   var m = 60000;
   return [
-    { id: "s1", name: "Silent Reading Room", building: "Main Library · 3F", capacity: 120, occupied: 84, noise: 1, outlets: true, group: false, walkMin: 6, opens: 7, closes: 23, tags: ["silent", "individual desks"], reports: 14, updatedAt: NOW - 9 * m },
-    { id: "s2", name: "Atrium Commons", building: "Student Center · 1F", capacity: 200, occupied: 151, noise: 4, outlets: true, group: true, walkMin: 3, opens: 7, closes: 24, tags: ["group tables", "coffee nearby"], reports: 22, updatedAt: NOW - 16 * m },
-    { id: "s3", name: "North Wing Carrels", building: "Main Library · 2F", capacity: 48, occupied: 19, noise: 1, outlets: true, group: false, walkMin: 8, opens: 7, closes: 23, tags: ["carrels", "window light"], reports: 6, updatedAt: NOW - 24 * m },
-    { id: "s4", name: "Engineering Study Hall", building: "Engineering Block · B1", capacity: 90, occupied: 88, noise: 3, outlets: true, group: true, walkMin: 11, opens: 6, closes: 24, tags: ["whiteboards", "late night"], reports: 18, updatedAt: NOW - 5 * m },
-    { id: "s5", name: "Garden Pavilion", building: "Central Green", capacity: 36, occupied: 9, noise: 2, outlets: false, group: true, walkMin: 5, opens: 6, closes: 21, tags: ["outdoor", "fresh air"], reports: 4, updatedAt: NOW - 41 * m },
-    { id: "s6", name: "Graduate Lounge", building: "Research Tower · 5F", capacity: 40, occupied: 22, noise: 2, outlets: true, group: false, walkMin: 13, opens: 7, closes: 22, tags: ["quiet", "sofas"], reports: 7, updatedAt: NOW - 33 * m },
-    { id: "s7", name: "Café Corner Tables", building: "Student Center · 2F", capacity: 28, occupied: 26, noise: 5, outlets: false, group: true, walkMin: 4, opens: 8, closes: 22, tags: ["social", "snacks"], reports: 11, updatedAt: NOW - 12 * m },
-    { id: "s8", name: "Community Hall Annex", building: "Neighborhood Center", capacity: 70, occupied: 18, noise: 2, outlets: true, group: true, walkMin: 16, opens: 8, closes: 21, tags: ["community", "big tables", "free wifi"], reports: 5, updatedAt: NOW - 58 * m }
+    { id: "s1", name: "Silent Reading Room", building: "Main Library · 3F", capacity: 120, occupied: 84, noise: 1, outlets: true, group: false, walkMin: 6, opens: 7, closes: 23, tags: ["silent", "individual desks"], reports: 14, updatedAt: NOW - 9 * m, peakHour: 15, peakRate: 0.92 },
+    { id: "s2", name: "Atrium Commons", building: "Student Center · 1F", capacity: 200, occupied: 151, noise: 4, outlets: true, group: true, walkMin: 3, opens: 7, closes: 24, tags: ["group tables", "coffee nearby"], reports: 22, updatedAt: NOW - 16 * m, peakHour: 12, peakRate: 0.95 },
+    { id: "s3", name: "North Wing Carrels", building: "Main Library · 2F", capacity: 48, occupied: 19, noise: 1, outlets: true, group: false, walkMin: 8, opens: 7, closes: 23, tags: ["carrels", "window light"], reports: 6, updatedAt: NOW - 24 * m, peakHour: 16, peakRate: 0.80 },
+    { id: "s4", name: "Engineering Study Hall", building: "Engineering Block · B1", capacity: 90, occupied: 88, noise: 3, outlets: true, group: true, walkMin: 11, opens: 6, closes: 24, tags: ["whiteboards", "late night"], reports: 18, updatedAt: NOW - 5 * m, peakHour: 20, peakRate: 0.97 },
+    { id: "s5", name: "Garden Pavilion", building: "Central Green", capacity: 36, occupied: 9, noise: 2, outlets: false, group: true, walkMin: 5, opens: 6, closes: 21, tags: ["outdoor", "fresh air"], reports: 4, updatedAt: NOW - 41 * m, peakHour: 14, peakRate: 0.65 },
+    { id: "s6", name: "Graduate Lounge", building: "Research Tower · 5F", capacity: 40, occupied: 22, noise: 2, outlets: true, group: false, walkMin: 13, opens: 7, closes: 22, tags: ["quiet", "sofas"], reports: 7, updatedAt: NOW - 33 * m, peakHour: 15, peakRate: 0.78 },
+    { id: "s7", name: "Café Corner Tables", building: "Student Center · 2F", capacity: 28, occupied: 26, noise: 5, outlets: false, group: true, walkMin: 4, opens: 8, closes: 22, tags: ["social", "snacks"], reports: 11, updatedAt: NOW - 12 * m, peakHour: 12, peakRate: 0.96 },
+    { id: "s8", name: "Community Hall Annex", building: "Neighborhood Center", capacity: 70, occupied: 18, noise: 2, outlets: true, group: true, walkMin: 16, opens: 8, closes: 21, tags: ["community", "big tables", "free wifi"], reports: 5, updatedAt: NOW - 58 * m, peakHour: 18, peakRate: 0.70 }
   ];
 }
 
@@ -43,6 +43,15 @@ function esc(s) {
   });
 }
 function noiseLabel(n) { return ["", "silent", "whispering", "chatter", "loud", "event-level"][n] || n; }
+
+/* "Usually emptiest around 19:00 (~25% full)" from the typical-day curve,
+   so students can time a trip instead of only reacting to right now. */
+function bestWindowLine(s, now) {
+  var bw = L.bestWindow(s, new Date(now).getHours());
+  if (!bw) return '<p class="fresh">Closed for the rest of today.</p>';
+  return '<p class="fresh">Usually emptiest around ' + bw.hour + ':00 (~' +
+    Math.round(bw.rate * 100) + '% full)</p>';
+}
 
 function currentList() {
   var opts = {
@@ -87,6 +96,7 @@ function render() {
       '<div class="row"><span>' + L.freeSeats(s) + ' free of ' + s.capacity + ' seats</span>' +
       '<span>' + rate + '% full · ' + noiseLabel(s.noise) + '</span></div>' +
       '<div class="chips">' + chips + '</div>' +
+      bestWindowLine(s, now) +
       '<p class="fresh">Last report ' + ago(s.updatedAt) + ' · ' + (s.reports || 0) +
       ' reports · confidence ' + Math.round(L.reportConfidence(s.updatedAt, now) * 100) + '%</p></article>';
   }).join("");

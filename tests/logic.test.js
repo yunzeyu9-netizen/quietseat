@@ -40,3 +40,21 @@ test("a single report is blended, not blindly trusted", () => {
   assert.strictEqual(after.reports, 4);
   assert.strictEqual(after.updatedAt, now);
 });
+
+test("forecast peaks at the peak hour and is null when closed", () => {
+  const room = { ...base, peakHour: 15, peakRate: 0.92 };
+  assert.ok(Math.abs(L.forecastRate(room, 15) - 0.92) < 0.001);
+  assert.ok(L.forecastRate(room, 9) < L.forecastRate(room, 15));
+  assert.strictEqual(L.forecastRate(room, 23), null);
+  // No peak data: falls back to the current occupancy rate.
+  assert.strictEqual(L.forecastRate(base, 12), 0.4);
+});
+
+test("best window finds the quietest upcoming hour", () => {
+  const room = { ...base, peakHour: 15, peakRate: 0.92 };
+  const bw = L.bestWindow(room, 10);
+  assert.ok(bw && bw.hour >= 10 && bw.hour < room.closes);
+  assert.ok(bw.rate <= L.forecastRate(room, 15));
+  // After closing there is no window left today.
+  assert.strictEqual(L.bestWindow(room, 23), null);
+});
